@@ -10565,6 +10565,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 23:00 JST Jan1 2027 patrol: no activity, waits only
+
+- Scope 22:00:15-23:00:16 JST. Open Issue1:#282 c3,enhancement unchanged
+  (snapshot equal22:00). OpenPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0; REST MERGEABLE/CLEAN,updated_at unchanged. Period:
+  no new issues/PRs/comments/reviewcomments/reviews/updates/closed.
+  Current open comments7 (3 issue+4 PR). No actionable own-side task.
+- main=origin1243b5dfe0aea3d60cabf099cc7afc91395e5644; android-build
+  53145290047 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waiting:#282 fix02f702e is on main+device-verified; open until owner
+  release decision / next published release (no ETA). PR#253 awaits
+  author3/3 clean-boot evidence (not subject to48h close). #285/#286/#287
+  closed; #276 closed. The16:30 record retains the firsthand OP16 .302
+  boot-failure caveat;19:30 record notes device MTP-only.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream53130727617 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-80521: upstream=fork main
+  769eb8d16f2ca02220d78a65644235ff46f591ec identical,upstream dated
+  2026-12-16T05:04:46Z; release0,tag0,openPR0,open issues0; GPL-2.0-only
+  with MIT component. Same SHA as existing review,no new commit/profile/
+  validation. Assessment unchanged: AF_UNIX SCC GC UAF race; verified
+  target6.12.58 g142ddad31e60 not in current Shark-en table;6.18.21
+  g5489049a8442 profile is static adaptation only. Lowest priority/
+  high-risk research only; GPL-2.0-only/Shark-en GPL-3.0 and MIT component
+  handling remain watch-only. No code imported/no device test.
+
 ### 22:30 JST Jan1 2027 own-side check: no new activity
 
 - Live22:30:03 JST; scope since22:00:15. Open Issue#282 c3,
