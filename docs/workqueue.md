@@ -10565,9 +10565,29 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 20:30 JST Jan1 2027 own-side check: no new activity; 20:00 triage timing corrected
+
+- Live20:30:05 JST. Open Issue#282 c3,enhancement unchanged; openPR#253
+  c4,needs-info,reviews0,reviewcomments0,MERGEABLE/CLEAN (list+REST).
+  No new external activity after the20:00 patrol handling.
+- Timing correction: the20:00 patrol read was at20:00:16 JST, then its
+  own triage actions occurred20:00:28-42 JST (#286/#287 comments at
+  11:00:28Z, closes11:00:31Z/11:00:34Z, locks11:00:38Z/11:00:42Z).
+  Therefore the GitHub since=11:00:16Z query at20:30 still returns
+  those2 comments and2 updated/closed items; they are the just-reported
+  own actions, not new external activity. The20:00 record below now
+  distinguishes read cutoff from triage completion.
+- main=origin2b085e5f0fd9e6d2adebaedf0bbc0dc5bc0d1f0f; android-build
+  53129103085 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waiting:#282 fix02f702e is on main+device-verified; open until owner
+  release decision / next published release (no ETA). PR#253 awaits
+  author3/3 clean-boot evidence (not subject to48h close). #285/#286/#287
+  closed; #276 closed. No actionable own-side code task.
+
 ### 20:00 JST Jan1 2027 patrol: Nothing Phone 4a requests #286/#287 triaged
 
-- Scope 19:00:17-20:00:16 JST. Current open Issue1:#282 c3,enhancement;
+- Read cutoff19:00:17-20:00:16 JST; same patrol's own triage actions were
+  completed20:00:28-42 JST. Current open Issue1:#282 c3,enhancement;
   snapshot equal19:00. Open PR1:#253 c4,needs-info,reviews0,
   reviewcomments0,MERGEABLE/CLEAN via list+REST.
 - Period new Issues2, both `Request for Nothing Phone 4a (A069) Kernel
