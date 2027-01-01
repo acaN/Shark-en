@@ -8,6 +8,59 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.21
+
+Shark-en 2.6.21 fixes the update-available reminder so dismissing it for a
+version does not show the same full-screen prompt again every time the app
+starts or returns to the foreground. It follows
+[#282](https://github.com/kpgc10kai/Shark-en/issues/282). All 2.6.20 changes
+remain.
+
+### Update-available reminder remembers the deferred version
+
+- Choosing **Later**, pressing Back, or dismissing the update dialog now
+  stores the offered version locally in the app's private preferences
+  (`deferred_update_version`). Existing installs have no stored value and
+  behave as before on their first check.
+- Automatic update checks on app start/resume skip the full-screen dialog
+  while that same version is still the available update. This also prevents
+  a previously displayed dialog from being shown again simply because the
+  app went to the background and returned.
+- **Check for updates** in About is a manual action and still shows the
+  available version even when it was deferred. A different, newer available
+  version has a different version string and prompts again.
+- The preference stores only the deferred version string. Dismissing the
+  dialog does not download or install anything and does not save the update
+  APK.
+
+### On-device validation
+
+Validated on OnePlus 12 PJD110 (`PJD110_17.0.0.100(CN01)`, Android 17) with
+a debug build from the fixed main commit `02f702e`, built as versionName
+2.6.19 / versionCode 20619 so the published 2.6.20 was offered. No update
+was downloaded or installed.
+
+- Cold launch showed the full-screen dialog `New version 2.6.20 available`.
+  Choosing Later dismissed it and stored `deferred_update_version=2.6.20`.
+- Home → return to the existing activity (HOT resume), waited 10 seconds:
+  no dialog.
+- About → Check for updates while that value was stored: the 2.6.20 dialog
+  still appeared. Back dismissed it and kept the value; Home → return again
+  showed no dialog.
+- After force-stop, changing only the stored value to 2.6.19 (different
+  from the offered 2.6.20) made the automatic dialog appear again on cold
+  launch. This simulates a changed/newer available version; no server-side
+  version was changed.
+
+This was validated on one OnePlus 12 configuration. Other devices and future
+update flows are not guaranteed by this test.
+
+### Upgrade
+
+- Stable 2.6.21 uses versionCode **20621**. Normal stable 2.6.20 and earlier
+  install update in place. If you have a test build with versionCode 20621
+  or higher, uninstall it before installing 2.6.21.
+
 ## What's new in 2.6.20
 
 Shark-en 2.6.20 makes the saved Wireless ADB connection usable again within

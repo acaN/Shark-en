@@ -73,7 +73,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.20.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.21.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -120,15 +120,23 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.20)
+## Current stable (2.6.21)
 
-`Shark-en_2.6.20` is the current stable release. Verified devices and exact
+`Shark-en_2.6.21` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-verified are stable. Shark-en 2.6.20 improves Wireless ADB reconnection and
-automatic pairing, and retains the 2.6.19 manager warning fix, the 2.6.18
-Untested device warning gate, the 2.6.17 Auto-root on boot fix, and all
-earlier fixes.
+verified are stable. Shark-en 2.6.21 fixes the update-available prompt
+repeating for the same version after it has been dismissed. It retains the
+2.6.20 Wireless ADB reconnect and pairing improvements, the 2.6.19 manager
+warning fix, the 2.6.18 Untested device warning gate, the 2.6.17 Auto-root
+on boot fix, and all earlier fixes.
 
+- **Update-available reminder is deferred by version (#282)**: choosing
+  **Later**, pressing Back, or dismissing the dialog remembers the offered
+  version locally. Subsequent automatic checks on app start/resume skip
+  the dialog while that same version remains available. Manual **Check for
+  updates** in About still shows it, and a newer available version prompts
+  again. Only the deferred version is stored; no update is downloaded or
+  installed by dismissing the dialog.
 - **Wireless ADB reconnect without a new pairing code**: after a successful
   pairing, the app first retries the saved local ADB port, including when
   the old in-memory connection still looked connected. If that port is
@@ -256,11 +264,11 @@ earlier fixes.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.20>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.21>
 
-Stable 2.6.20 uses versionCode **20620**. Normal stable 2.6.19 and earlier
-install update in place. If you have a test build with versionCode 20620
-or higher, uninstall it before installing 2.6.20.
+Stable 2.6.21 uses versionCode **20621**. Normal stable 2.6.20 and earlier
+install update in place. If you have a test build with versionCode 20621
+or higher, uninstall it before installing 2.6.21.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
