@@ -10565,6 +10565,38 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 04:00 JST Jan2 2027 patrol: no open issues, no activity
+
+- Scope03:00:15-04:00:15 JST. Current open Issue0; no open issue body/
+  comments to reread. OpenPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0,comments4,MERGEABLE/CLEAN confirmed both list+REST and
+  unchanged. Period: new issues0,PRs0,comments0,reviewcomments0,reviews0,
+  updates0,closed0. No actionable own-side task.
+- main=origin8951bee9c53450d30947bea56fe7c588d8bfbbec; android-build
+  53180879933 completed/success. Latest Shark-en_2.6.21 unchanged.
+- Waiting/next input: only PR#253 author3/3 clean-boot evidence (not
+  subject to48h close). #282 closed completed/locked and shipped in2.6.21;
+  #285/#286/#287 and #276 closed. No further release authorized or needed.
+  The16:30 Jan1 record retains the firsthand OP16 .302 boot-failure caveat;
+  19:30 record notes device MTP-only.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream53130727617 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d identical,upstream dated
+  2026-12-24T22:01:16Z; release0,tag0,openPR0,open issues0; GPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: tracing histogram trigger UAF; only shipped
+  target vivo PD2618/V2618A outside five families, not a drop-in for
+  supported profiles. Immediate priority low, research value if original
+  families expose same bug. One attempt per boot/needs readtracefs+UHID/
+  writable trigger; GPL-2.0-only copying into Shark-en GPL-3.0 needs
+  permission or clean-room approach. Watch-only,no code imported/no
+  device test.
+
 ### 03:30 JST Jan2 2027 own-side check: no open issues, no new activity
 
 - Live03:30:03 JST; scope since03:00:15. Open Issue0. OpenPR#253 c4,
