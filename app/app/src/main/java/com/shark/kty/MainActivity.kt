@@ -538,6 +538,7 @@ class MainActivity : ComponentActivity() {
                 isUntestedOp12Cve61141Variant(mapped) ||
                 isUntestedNote15Variant(mapped) ||
                 (mapped == ExploitKind.V2562 && !isV2562Device()) ||
+                mapped == ExploitKind.V2562_61281 ||
                 (mapped == ExploitKind.CVE61157 &&
                     kernelVersion == "6.1.157-android14-11-o-gf068d80bf43b"))
         exploit = when (mapped) {
@@ -561,7 +562,7 @@ class MainActivity : ComponentActivity() {
         // still pairs its bundled KernelSU-Next image exclusively.  A fresh
         // X300 Ultra install defaults to Next because it has the longest
         // on-device record on this kernel.
-        if (exploit == ExploitKind.V2562 && savedManager == null) {
+        if ((exploit == ExploitKind.V2562 || exploit == ExploitKind.V2562_61281) && savedManager == null) {
             manager = ManagerKind.NEXT
         }
         if (exploit == ExploitKind.CPH2841 && savedManager == null) {
@@ -1565,7 +1566,7 @@ class MainActivity : ComponentActivity() {
             Divider(startIndent = itemDividerIndent(), color = colors.divider)
             SettingItem(Icons.Filled.Security, stringResource(R.string.selinux_status), summary = selinux)
         }
-        if (exploit == ExploitKind.V2562) {
+        if (exploit == ExploitKind.V2562 || exploit == ExploitKind.V2562_61281) {
             Group {
                 SettingItem(
                     Icons.Filled.Warning,
@@ -3039,6 +3040,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE61238 -> arrayOf("$nativeDir/libk61238.so", "run")
                     ExploitKind.CVE61258 -> arrayOf("$nativeDir/libk61258.so", "run")
                     ExploitKind.V2562 -> arrayOf("$nativeDir/libv2562.so", "run")
+                    ExploitKind.V2562_61281 -> arrayOf("$nativeDir/libv2562.so", "run")
                     ExploitKind.CPH2841 -> arrayOf("$nativeDir/libcph2841.so", "run")
                     ExploitKind.CVE99491_X300PRO -> arrayOf("$nativeDir/libv2502w.so", "run")
                     ExploitKind.CVE61258_X300PRO -> arrayOf("$nativeDir/libv2502.so", "run")
@@ -3265,6 +3267,7 @@ class MainActivity : ComponentActivity() {
         V2562("CVE-2026-99491-6.12.58 vivo"),
         CPH2841("CVE-2026-99491-6.12.69 CPH2841"),
         CVE99491_X300PRO("CVE-2026-99491-6.12.81-vivoX300Pro"),
+        V2562_61281("CVE-2026-99491-6.12.81 vivo X300 Ultra"),
         CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
         CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
         CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
@@ -3412,6 +3415,7 @@ class MainActivity : ComponentActivity() {
 
     private fun hidesOplusOnlyOptions(): Boolean =
         isXiaomiPortKernel() || exploit == ExploitKind.V2562 ||
+            exploit == ExploitKind.V2562_61281 ||
             exploit == ExploitKind.CVE99491_X300PRO ||
             exploit == ExploitKind.CVE61258_X300PRO
 
@@ -3430,6 +3434,7 @@ class MainActivity : ComponentActivity() {
             exploit != ExploitKind.CVE61118_OP12_EU &&
             exploit != ExploitKind.CVE61141_OP12 &&
             exploit != ExploitKind.V2562 &&
+            exploit != ExploitKind.V2562_61281 &&
             exploit != ExploitKind.CPH2841 &&
             exploit != ExploitKind.CVE99491_X300PRO &&
             exploit != ExploitKind.CVE61258_X300PRO &&
@@ -3465,7 +3470,8 @@ class MainActivity : ComponentActivity() {
             // The X300 Ultra chain loads each manager's own LKM, so all of
             // them are offered.  Dynamic switching is the universal-LKM
             // feature and does not apply here.
-            exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE99491_X300PRO ->
+            exploit == ExploitKind.V2562 || exploit == ExploitKind.V2562_61281 ||
+                exploit == ExploitKind.CVE99491_X300PRO ->
                 ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
             // The X300 Pro chain still pairs its bundled Next image only.
             exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
@@ -3562,6 +3568,9 @@ class MainActivity : ComponentActivity() {
             "6.12.58-android16-6-g7704a1ae279b-ab15213644-4k" to ExploitKind.CVE61258,
             "6.12.58-android16-6-g09eda8c8505a-ab15950084-4k" to ExploitKind.V2562,
             "6.12.58-android16-6-ga0924fec0959-ab16880834-4k" to ExploitKind.V2562,
+            // vivo X300 Ultra 17.1.8.1.W20.V000L1. Unverified build: the app
+            // shows the self-risk warning for this profile.
+            "6.12.81-android16-6-g6151e70c279f-ab16675450-4k" to ExploitKind.V2562_61281,
             "6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k" to ExploitKind.CVE61258_X300PRO,
             "6.12.81-android16-6-g653286294e02-abogki584972954-4k" to ExploitKind.CVE99491_X300PRO,
             "6.12.58-android16-6-g925a103d123c-ab15898589-4k" to ExploitKind.CVE61258,
