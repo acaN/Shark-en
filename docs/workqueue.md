@@ -10565,6 +10565,39 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 21:00 JST Jan1 2027 patrol: no new activity after prior triage
+
+- Scope for fresh activity20:00:42-21:00:17 JST (after the previous
+  patrol's triage/lock actions completed; read cutoff20:00:16 remains as
+  recorded below). API since11:00:43Z: comments0,reviewcomments0,
+  updated/closed0. Current open Issue1:#282 c3,enhancement, snapshot equal
+  20:00. Open PR1:#253 c4,needs-info,reviews0,reviewcomments0,
+  MERGEABLE/CLEAN. Current open normal comments7. No actionable own-side
+  task.
+- main=origin5e3cecccb20dae46739c79a1609c282b461de33c; android-build
+  53132242719 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waiting:#282 fix02f702e is on main+device-verified; open until owner
+  release decision / next published release (no ETA). PR#253 awaits
+  author3/3 clean-boot evidence (not subject to48h close). #285/#286/#287
+  closed; #276 closed. The16:30 record retains the firsthand OP16 .302
+  boot-failure caveat;19:30 record notes device MTP-only.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream is now run53130727617
+  (2027-01-01T11:16:11Z/20:16 JST) completed/success at fork c135862,
+  replacing previously recorded52953899384; no dispatch needed.
+- Awesome rotation CVE-2026-80770: upstream=fork main
+  3723b01d73310740cb4fc3b071fbeb082f5b72be identical,upstream dated
+  2026-12-22T18:46:22Z; release0,tag0,openPR0,open issues0; MPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: hid-nintendo failed-probe joycon_ctlr UAF
+  clean-room Rust harness;3 hits within one boot not3 clean boots,
+  per-boot LKO not distributed. Watch-only research backup; MPL-2.0
+  file-level obligations and GPL-2.0-only/Shark-en GPL-3.0 concern
+  remain. No code imported/no device test.
+
 ### 20:30 JST Jan1 2027 own-side check: no new activity; 20:00 triage timing corrected
 
 - Live20:30:05 JST. Open Issue#282 c3,enhancement unchanged; openPR#253
