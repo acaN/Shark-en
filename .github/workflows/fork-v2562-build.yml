@@ -1,0 +1,109 @@
+name: fork-v2562-build
+
+# Personal-fork workflow for the vivo X300 Ultra 17.1.8.1 port
+# (kernel 6.12.81-android16-6-g6151e70c279f-ab16675450-4k).
+#
+# It rebuilds libv2562.so from this tree, packages that runner into the
+# debug APK and uploads both as artifacts.  It deliberately does not touch
+# the strict supply-chain checks in runner-build.yml (pinned LKM hashes,
+# byte-for-byte runner comparison); those remain the upstream guarantee.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install the pinned Rust toolchain
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.99.1 --profile minimal --target aarch64-linux-android
+          echo "RUSTUP_TOOLCHAIN=1.99.1" >> "$GITHUB_ENV"
+
+      - name: Install NDK 28.2.13676358
+        run: |
+          set -euo pipefail
+          NDK_ROOT="$RUNNER_TEMP/android-ndk-r28c"
+          if [ ! -d "$NDK_ROOT" ]; then
+            curl -fsSL -o "$RUNNER_TEMP/ndk.zip" \
+              https://dl.google.com/android/repository/android-ndk-r28c-linux.zip
+            unzip -q "$RUNNER_TEMP/ndk.zip" -d "$RUNNER_TEMP"
+          fi
+          echo "ANDROID_NDK_HOME=$NDK_ROOT" >> "$GITHUB_ENV"
+
+      - name: Build the v2562 runner
+        run: |
+          set -euo pipefail
+          cd exploit/rust-kplant
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
+          CARGO_TARGET_DIR="target/v2562" cargo build --release --target aarch64-linux-android \
+            --no-default-features --features v2562
+          cp "target/v2562/aarch64-linux-android/release/kplant" "$RUNNER_TEMP/libv2562.so"
+          sha256sum "$RUNNER_TEMP/libv2562.so"
+
+      - name: Upload the runner
+        uses: actions/upload-artifact@v4
+        with:
+          name: libv2562-6151e70c
+          path: ${{ runner.temp }}/libv2562.so
+          if-no-files-found: error
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install SDK packages
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          "$SDKMANAGER" --version
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Package the new runner into the debug APK
+        working-directory: app
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/libv2562.so" app/src/main/jniLibs/arm64-v8a/libv2562.so
+          chmod +x gradlew
+          # services.gradle.org answers 504 for some distributions; try mirrors
+          # first, exactly like android-build.yml does.
+          URLS=(
+            "https://mirrors.cloud.tencent.com/gradle/gradle-9.7.0-bin.zip"
+            "https://mirrors.huaweicloud.com/gradle/gradle-9.7.0-bin.zip"
+            "https://mirrors.aliyun.com/gradle/gradle-9.7.0-bin.zip"
+            "https://services.gradle.org/distributions/gradle-9.7.0-bin.zip"
+          )
+          for url in "${URLS[@]}"; do
+            for attempt in 1 2; do
+              echo "::group::try $url (attempt $attempt)"
+              sed -i -E "s|^distributionUrl=.*|distributionUrl=${url}|" gradle/wrapper/gradle-wrapper.properties
+              if ./gradlew :app:assembleDebug --no-daemon --stacktrace \
+                 -Dorg.gradle.internal.http.socketTimeout=180000 \
+                 -Dorg.gradle.internal.http.connectionTimeout=180000; then
+                echo "::endgroup::"
+                exit 0
+              fi
+              echo "::endgroup::"
+              sleep 15
+            done
+          done
+          echo "all Gradle distributions failed"
+          exit 1
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shark-debug-apk-17.1.8.1
+          path: app/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

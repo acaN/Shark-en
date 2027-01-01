@@ -23,6 +23,16 @@ SELinux back to Enforcing, and FinaSU keeps its existing data and reports
 Working. The OTA patched CVE-2026-98260 but not 99491, so one runner roots both
 builds.
 
+17.1.8.1 (`g6151e70c279f`, kernel `6.12.81-android16-6`) is an **unverified
+port** (2027-01-02): the same chain runs on the 6.12.81-android16-6 branch
+(the layout constants are identical to 6.12.58, and CVE-2026-99491 is still
+unpatched there — confirmed in the binary: `wacom_remove_shared_data` has no
+`synchronize_rcu` and never clears `touch_input`). All 13 per-build addresses
+were extracted from this build's kallsyms and cross-checked against the
+verified 6.12.81 sibling (`g653286294e02`, X300 Pro 17.1.13.12); the funcs
+slots follow the documented `__tracepoint_* + 0x48` rule. No on-device run is
+recorded yet; the app shows the self-risk warning for this profile.
+
 FinaSU 2.0.4 (33428, UAPI 7) was verified with its stock APK-extracted module
 on 17.1.7.6 (2026-12-15) through an app-driven cold boot: the runner extracted
 the 622,648-byte `android16-6.12_kernelsu.ko`, patched all 247 imports
