@@ -10565,6 +10565,49 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 20:00 JST Jan1 2027 patrol: Nothing Phone 4a requests #286/#287 triaged
+
+- Scope 19:00:17-20:00:16 JST. Current open Issue1:#282 c3,enhancement;
+  snapshot equal19:00. Open PR1:#253 c4,needs-info,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN via list+REST.
+- Period new Issues2, both `Request for Nothing Phone 4a (A069) Kernel
+  Support` from same author armaansahuajent-del: #286 created10:50:20Z and
+  #287 created10:51:13Z. Both bodies identical new-device support
+  requests (Nothing Phone 4a A069, Android17/NothingOS5.0, build
+  Frogger-C5.0-261224-1052-IND, kernel6.1.172-android14-11-...), not bug
+  reports. Device request dedupe workflows53127976264/53128069854 skipped.
+- Triage per README: one English comment each at11:00:28Z.
+  #286 issuecomment8279451884: `New device support requests are closed
+  (see README). Closing as not planned; no support is promised.`
+  #287 issuecomment8279452080: `Duplicate of #286. New device support
+  requests are closed (see README); no support is promised.`
+  Both labeled wontfix, closed NOT_PLANNED at11:00:31Z (#286) and
+ 11:00:34Z (#287), now locked=true after Lock closed issues runs
+ 53129020778/53129027645 success. Both c1, closed; no support promised,
+  no reproduction request, no external data adopted, no device test.
+- Period totals: new Issues2 (#286,#287), new normal comments2 (ours),
+  reviewcomments0,reviews0,PR updates0,closed2 (#286,#287). Current open
+  normal comments7 (3 issue+4 PR).
+- main=originffcb092c02f00cbca07884e3c372e3cacc534baa; android-build
+  53125870399 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waiting:#282 fix02f702e is on main+device-verified; remains open until
+  owner release decision / next published release (no ETA). PR#253 awaits
+  author3/3 clean-boot evidence (not subject to48h close). #285/#286/#287
+  closed; #276 closed. The16:30 record retains the firsthand OP16 .302
+  boot-failure caveat;19:30 record notes device is MTP-only.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d identical,upstream dated
+  2026-12-24T22:01:16Z; release0,tag0,openPR0,open issues0; GPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: tracing histogram trigger UAF; only shipped
+  target vivo PD2618/V2618A outside five families. Immediate priority
+  low; watch-only,no code imported/no device test.
+
 ### 19:30 JST Jan1 2027 own-side check: no new activity; phone MTP-only
 
 - Live19:30:05 JST; scope since19:00:17. Open Issue#282 c3,
