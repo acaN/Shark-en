@@ -10565,6 +10565,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 03:00 JST Jan2 2027 patrol: no open issues, no activity
+
+- Scope02:00:15-03:00:15 JST. Current open Issue0; no open issue body/
+  comments to reread. OpenPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0,comments4,MERGEABLE/CLEAN confirmed both list+REST and
+  unchanged. Period: new issues0,PRs0,comments0,reviewcomments0,reviews0,
+  updates0,closed0. No actionable own-side task.
+- main=originfc636affe28308d2b82818eb8a8f82b12f66037d; android-build
+  53173540328 completed/success. Latest Shark-en_2.6.21 unchanged.
+- Waiting/next input: only PR#253 author3/3 clean-boot evidence (not
+  subject to48h close). #282 closed completed/locked and shipped in2.6.21;
+  #285/#286/#287 and #276 closed. No further release authorized or needed.
+  The16:30 Jan1 record retains the firsthand OP16 .302 boot-failure caveat;
+  19:30 record notes device MTP-only.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream53130727617 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-80521: upstream=fork main
+  769eb8d16f2ca02220d78a65644235ff46f591ec identical,upstream dated
+  2026-12-16T05:04:46Z; release0,tag0,openPR0,open issues0; GPL-2.0-only
+  with MIT component. Same SHA as existing review,no new commit/profile/
+  validation. Assessment unchanged: AF_UNIX SCC GC UAF race; verified
+  target6.12.58 g142ddad31e60 not in current Shark-en table;6.18.21
+  g5489049a8442 profile is static adaptation only. Lowest priority/
+  high-risk research only; GPL-2.0-only/Shark-en GPL-3.0 and MIT component
+  handling remain watch-only. No code imported/no device test.
+
 ### 02:30 JST Jan2 2027 own-side check: no open issues, no new activity
 
 - Live02:30:03 JST; scope since02:00:15. Open Issue0. OpenPR#253 c4,
