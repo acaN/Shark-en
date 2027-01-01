@@ -10565,6 +10565,48 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 00:00 JST Jan2 2027 patrol: #282 closed in2.6.21, open issues0
+
+- Scope23:00:16-00:00:17 JST (23:00 Jan1 through00:00 Jan2). Current open
+  Issue0. Current open PR1:#253 c4,needs-info,reviews0,reviewcomments0,
+  comments4,MERGEABLE/CLEAN,updated_at unchanged. Period: new Issues0,
+  PRs0, normal comments1 (our #282 release confirmation), review
+  comments0,reviews0,updated/closed Issue1 (#282).
+- #282 `Update available reminder`: our comment8283314857 at
+  2027-01-01T14:35:16Z announced Shark-en2.6.21 inclusion; closed
+  COMPLETED14:35:17Z, locked14:35:38Z by Lock closed issues53152670129
+  success. Final c4,enhancement,closed,completed,locked=true. No external
+  feedback after the release closure comment. No other issue/PR updates.
+- Release/main/CI (full details in23:29 and23:30 records below): commit
+ 9507acf tagged annotated Shark-en_2.6.21, official non-draft/
+  non-prerelease Latest published2027-01-01T14:34:25Z. Signed APK v2,
+  version20621/2.6.21, SHA-256
+  223e27425a97ffe5506814df7ddff54aa16ec67a160d4c752a4fe85a03be6a72.
+  Release workflow53152253744 and android-build53152243012 success.
+  Current main=originc3b502f8af1fafa806d468b1b5a0438a587ea2ae (post-
+  release own-side record); latest android-build53153072423 success.
+  Latest release2.6.21; previous2.6.20 now not latest. No new release
+  needed.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream53130727617 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical,upstream dated
+  2026-12-22T18:46:13Z; release0,tag0,openPR0,open issues0; MPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: strongest future OP16 fallback candidate for R&D,
+  still lacking3 consecutive clean-boot successes and a proper profile
+  plan; per-boot LKO not distributed. MPL-2.0 file-level obligations and
+  GPL-2.0-only/Shark-en GPL-3.0 concern remain watch-only;no code
+  imported/no device test.
+- Waiting/next input: only PR#253 author3/3 clean-boot evidence. No
+  actionable own-side task; no remaining released-issue work. All known
+  new-device requests closed earlier. The16:30 Jan1 record retains the
+  firsthand OP16 .302 boot-failure caveat;19:30 record notes device MTP-only.
+
 ### 23:30 JST Jan1 2027 own-side check after release: open issues0
 
 - Live23:37:42 JST after the2.6.21 release and #282 closure. Open Issue0;
