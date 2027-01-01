@@ -10565,6 +10565,29 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 19:30 JST Jan1 2027 own-side check: no new activity; phone MTP-only
+
+- Live19:30:05 JST; scope since19:00:17. Open Issue#282 c3,
+  enhancement unchanged; openPR#253 c4,needs-info,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN (list and REST). Period: no new
+  issues/PRs/comments/reviewcomments/reviews/updates/closed. No
+  actionable own-side code task.
+- main=originbc35fd2d6e6c6717740f010d09b5aa560b0f81f2; android-build
+  53122739219 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waiting:#282 fix02f702e is on main+device-verified; open until owner
+  release decision / next published release (no ETA). PR#253 awaits
+  author3/3 clean-boot evidence (not subject to48h close). #285 closed
+  wontfix/not planned. The16:30 record retains the firsthand OP16 .302
+  boot-failure caveat.
+- Read-only device check after owner's fastboot-visibility question:
+  Windows PnP now shows `WPD OnePlus 12`
+  USB\VID_22D9&PID_2764\8D8E12EA, but `adb devices -l` and
+  `C:\Platform-Tools\fastboot.exe devices -l` are both empty. PC sees
+  the phone over USB in normal Android/MTP mode, not as ADB-authorized
+  debug or fastboot. Next input: owner check phone screen; enable/approve
+  USB debugging (or enter bootloader mode). No device change or command
+  sent in this check.
+
 ### 19:00 JST Jan1 2027 patrol: #285 new-device request triaged, no other activity
 
 - Scope 18:00:15-19:00:17 JST. Current open Issue1:#282 c3,enhancement;
