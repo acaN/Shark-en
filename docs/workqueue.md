@@ -10565,6 +10565,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 06:00 JST Jan2 2027 patrol: no open issues, no activity
+
+- Scope05:00:15-06:00:15 JST. Current open Issue0; no open issue body/
+  comments to reread. OpenPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0,comments4,MERGEABLE/CLEAN confirmed both list+REST and
+  unchanged. Period: new issues0,PRs0,comments0,reviewcomments0,reviews0,
+  updates0,closed0. No actionable own-side task.
+- main=origin607bc1c09c9f527a1c3d0651d0171ab61339e7b3; android-build
+  53195358097 completed/success. Latest Shark-en_2.6.21 unchanged.
+- Waiting/next input: only PR#253 author3/3 clean-boot evidence (not
+  subject to48h close). #282 closed completed/locked and shipped in2.6.21;
+  #285/#286/#287 and #276 closed. No further release authorized or needed.
+  The16:30 Jan1 record retains the firsthand OP16 .302 boot-failure caveat;
+  19:30 record notes device MTP-only.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream53130727617 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-80770: upstream=fork main
+  3723b01d73310740cb4fc3b071fbeb082f5b72be identical,upstream dated
+  2026-12-22T18:46:22Z; release0,tag0,openPR0,open issues0; MPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: hid-nintendo failed-probe joycon_ctlr UAF
+  clean-room Rust harness;3 hits within one boot not3 clean boots,
+  per-boot LKO not distributed. Watch-only research backup; MPL-2.0
+  file-level obligations and GPL-2.0-only/Shark-en GPL-3.0 concern
+  remain. No code imported/no device test.
+
 ### 05:30 JST Jan2 2027 own-side check: no open issues, no new activity
 
 - Live05:30:03 JST; scope since05:00:15. Open Issue0. OpenPR#253 c4,
