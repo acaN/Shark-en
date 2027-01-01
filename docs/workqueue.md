@@ -10565,6 +10565,46 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 23:29-23:37 JST Jan1 2027 own-side: released2.6.21 with #282 fix
+
+- Owner explicitly requested at23:29 JST: `#282の修整はreleaseして下さい`.
+  Latest main before this work was68d44c1 (23:00 patrol record); latest
+  release was2.6.20. #282 fix02f702e was already on main and verified.
+- Release commit9507acf10b1e1edc92a58635c014a6f87ccf2be8 `fix: remember
+  deferred update version, release 2.6.21` on main,4files:
+  app/app/build.gradle.kts defaults20621/2.6.21; README badge and Current
+  stable2.6.21 plus #282 explanation/Upgrade; docs/release-notes.md new
+  `## What's new in 2.6.21`; new docs/badges/release-2.6.21.svg.
+  No source-code change beyond the fixed code already in main.
+- Pre-tag local validation: Gradle wrapper JAR via JDK21
+  `:app:assembleDebug --no-daemon` with versionName2.6.21/versionCode20621
+  succeeded,BUILD SUCCESSFUL32s (debug APK only). aapt2 badging:
+  com.shark.kty versionCode20621 versionName2.6.21. Release notes
+  extraction from docs/release-notes.md was exact heading2.6.21.
+- Annotated tag Shark-en_2.6.21 created and pushed for9507acf.
+  GitHub workflows: release53152253744 completed/success
+  (run23:31:42-23:34:28 JST), android-build53152243012 success.
+  Official release LIVE, not draft/prerelease, latest=true, published
+  2027-01-01T14:34:25Z (23:34:25 JST):
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.21
+  Body is generated from the2.6.21 release-notes section and contains
+  #282/OnePlus12 validation/20621 upgrade.
+- Downloaded official assets to `shark-98260-op12-research/
+  official-stable-2621/`; API release metadata stored there.
+  APK Shark-en_2.6.21.apk size46182118B, SHA-256
+  223e27425a97ffe5506814df7ddff54aa16ec67a160d4c752a4fe85a03be6a72;
+  matches GitHub asset digest and SHA256SUMS/APK.sha256.txt. aapt2
+  versionCode20621/versionName2.6.21/packagecom.shark.kty. apksigner v2
+  true, single signer CN=Shark-en Stable,OU=Release,O=Shark-en,C=JP;
+  certificate SHA-256
+  6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36
+  identical to prior stable2.6.20. No device install/test needed/run.
+- #282 got English release-confirmation comment8283314857 at14:35:16Z,
+  then closed COMPLETED at14:35:17Z; nowclosed,completed,locked=true,c4,
+  labels enhancement. Lock closed issues53152670129 completed/success.
+  Open issues now0. Open PR1:#253 c4 needs-info,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN. Latest release is now Shark-en_2.6.21.
+
 ### 23:00 JST Jan1 2027 patrol: no activity, waits only
 
 - Scope 22:00:15-23:00:16 JST. Open Issue1:#282 c3,enhancement unchanged
